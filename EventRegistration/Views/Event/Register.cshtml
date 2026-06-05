@@ -1,0 +1,74 @@
+﻿
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Інформація про подію -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">@ViewBag.EventTitle</h4>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">@ViewBag.EventDescription</p>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <p class="mb-1">
+                                <i class="bi bi-calendar-event"></i>
+                                <strong>Дата:</strong> @ViewBag.EventDate
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-1">
+                                <i class="bi bi-geo-alt"></i>
+                                <strong>Локація:</strong> @ViewBag.EventLocation
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Форма реєстрації -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Форма реєстрації</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <input type="hidden" name="EventId" value="@ViewBag.EventId" />
+                        
+                        <div class="mb-3">
+                            <label for="Name" class="form-label">Ім'я та прізвище <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="Name" name="Name" placeholder="Введіть ваше ім'я" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Email" class="form-label">Електронна пошта <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="Email" name="Email" placeholder="example@email.com" required />
+                            <div class="form-text">Ми надішлемо підтвердження на цю адресу</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Phone" class="form-label">Телефон</label>
+                            <input type="tel" class="form-control" id="Phone" name="Phone" placeholder="+380 XX XXX XX XX" />
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="/" class="btn btn-secondary">Назад</a>
+                            <button type="submit" class="btn btn-success">Зареєструватися</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 10px;
+    }
+    
+    .card-header {
+        border-radius: 10px 10px 0 0 !important;
+    }
+</style>

@@ -1,0 +1,24 @@
+﻿@model List<EventRegistration.Models.Event>
+
+<h2>Створення нової події</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Назва події</label>
+        <input type="text" name="Title" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Опис події</label>
+        <textarea name="Description" class="form-control" rows="4" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Дата події</label>
+        <input type="date" name="EventDate" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Локація</label>
+        <input type="text" name="Location" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-success">Створити подію</button>
+    <a href="/Admin" class="btn btn-secondary">Назад</a>
+</form>

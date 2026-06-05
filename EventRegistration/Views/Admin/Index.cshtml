@@ -1,0 +1,36 @@
+﻿@model List<EventRegistration.Models.Event>
+
+<div>
+    <h2>Управління подіями</h2>
+    <a href="/Admin/CreateEvent" class="btn btn-success mb-3">Створити нову подію</a>
+    <a href="/Admin/Login" class="btn btn-secondary mb-3">Вихід</a>
+    <div>
+        @foreach (var eventItem in Model)
+        {
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">@eventItem.Title</h5>
+                    <p class="card-text">@eventItem.Description</p>
+                    <p class="card-text"><small class="text-muted">Дата: @eventItem.EventDate.ToString("dd.MM.yyyy")</small></p>
+                    <p class="card-text"><small class="text-muted">Локація: @eventItem.Location</small></p>
+                    <button class="btn btn-secondary" onclick="copyLink(@eventItem.Id)">Скопіювати лінк для реєстрації</button>
+                    <button class="btn btn-primary" onclick="window.location.href='/Admin/Registrations?eventId=' + @eventItem.Id">Переглянути реєстрації</button>
+                    </div>
+            </div>
+        }
+    </div>
+</div>
+
+
+
+@section Scripts
+{
+    <script>
+        function copyLink(eventId){
+            var url = window.location.origin + '/Event/Register/' + eventId;
+            navigator.clipboard.writeText(url).then(function(){
+                alert("Лінк скопійовано: " + url);
+            });
+        }
+    </script>
+}
